@@ -4,52 +4,56 @@ function showWelcome() {
 
 function showHide() {
   var info = document.getElementById("moreInfo");
-  if (!info) return;
-  info.hidden = !info.hidden;
-  var button = document.querySelector('[onclick="showHide()"]');
-  if (button) button.textContent = info.hidden ? "Show more information" : "Hide information";
+  var button;
+
+  if (info.style.display == "none") {
+    info.style.display = "block";
+    button = document.getElementById("infoButton");
+    if (button != null) {
+      button.innerHTML = "Hide information";
+    }
+  } else {
+    info.style.display = "none";
+    button = document.getElementById("infoButton");
+    if (button != null) {
+      button.innerHTML = "Show more information";
+    }
+  }
 }
 
 function toggleTheme() {
-  var enabled = document.body.classList.toggle("light-theme");
-  var button = document.querySelector('[onclick="toggleTheme()"]');
-  if (button) {
-    button.setAttribute("aria-pressed", String(enabled));
-    button.textContent = enabled ? "Use dark colors" : "Change colors";
+  if (document.body.className == "light-theme") {
+    document.body.className = "";
+  } else {
+    document.body.className = "light-theme";
   }
 }
 
 function updateCurrentDate() {
   var date = document.getElementById("currentDate");
-  if (date) date.textContent = new Date().toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" });
+  if (date != null) {
+    date.innerHTML = new Date().toDateString();
+  }
 }
 
 function updateMessageCount() {
   var message = document.getElementById("message");
   var count = document.getElementById("messageCount");
-  if (message && count) count.textContent = message.value.length;
-}
-
-function submitForm(event) {
-  event.preventDefault();
-  var form = event.currentTarget;
-  var name = form.elements.name.value.trim();
-  var email = form.elements.email.value.trim();
-  var message = form.elements.message.value.trim();
-  var result = document.getElementById("result");
-  if (!name || !email || !message) {
-    result.textContent = "Please fill in all fields.";
-    return;
+  if (message != null && count != null) {
+    count.innerHTML = message.value.length;
   }
-  result.replaceChildren();
-  var heading = document.createElement("strong");
-  heading.textContent = "Thank you, " + name + "! Your message is ready:";
-  var details = document.createElement("p");
-  details.textContent = "Email: " + email + " — Message: " + message;
-  result.append(heading, details);
 }
 
-document.addEventListener("DOMContentLoaded", function () {
-  updateCurrentDate();
-  updateMessageCount();
-});
+function submitForm() {
+  var name = document.getElementById("name").value;
+  var email = document.getElementById("email").value;
+  var message = document.getElementById("message").value;
+
+  if (name == "" || email == "" || message == "") {
+    alert("Please fill in all fields.");
+  } else {
+    alert("Thank you, " + name + ". Your message is ready to send.");
+  }
+
+  return false;
+}
