@@ -230,25 +230,6 @@ td {
   border-bottom: 1px solid #29364a;
 }
 
-.form label {
-  display: block;
-  margin-top: 12px;
-}
-
-.form input,
-.form textarea {
-  width: 100%;
-  margin-top: 5px;
-  padding: 10px;
-  border: 1px solid #526078;
-  border-radius: 4px;
-  font-family: Arial, sans-serif;
-  font-size: 15px;
-}
-
-.form textarea {
-  resize: vertical;
-}
 
 footer {
   padding: 20px 0;
