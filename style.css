@@ -178,7 +178,7 @@ h2 span {
 .about-photo,
 .about-layout .panel,
 .contact-copy,
-.form {
+.contact-card {
   display: inline-block;
   width: 45%;
   min-width: 280px;
